@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Building Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0e0e0e;
+    --white: #f5f3ef;
+    --warm: #e8e2d9;
+    --accent: #c8502a;
+    --mid: #6b6560;
+    --gold: #b8a882;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: var(--white);
+    border-bottom: 1px solid rgba(0,0,0,.08);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+    opacity: .75;
+    transition: opacity .2s;
+  }
+
+  .nav-links a:hover { opacity: 1; }
+
+  .nav-links .ext { color: var(--accent); opacity: 1; }
+
+  .nav-cta {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    background: var(--black);
+    color: var(--white);
+    padding: 10px 22px;
+    text-decoration: none;
+    transition: background .2s;
+  }
+
+  .nav-cta:hover { background: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 64px);
+  }
+
+  .hero-left {
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 64px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=900&q=80') center/cover no-repeat;
+    opacity: .35;
+  }
+
+  .hero-eyebrow {
+    position: relative;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .hero-h1 {
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+
+  .hero-sub {
+    position: relative;
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(245,243,239,.65);
+    max-width: 380px;
+    margin-bottom: 40px;
+  }
+
+  .hero-btns {
+    position: relative;
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 28px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background .2s;
+  }
+
+  .btn-primary:hover { background: #a83f1f; }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 14px 28px;
+    border: 1px solid rgba(245,243,239,.4);
+    color: var(--white);
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color .2s, color .2s;
+  }
+
+  .btn-outline:hover { border-color: var(--white); }
+
+  /* hero right – stacked cards */
+  .hero-right {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 36px 40px;
+    text-decoration: none;
+    color: var(--white);
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transition: transform .6s ease;
+  }
+
+  .hero-card:hover::before { transform: scale(1.04); }
+
+  .hero-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 60%);
+  }
+
+  .hero-card.a::before {
+    background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&q=80');
+  }
+
+  .hero-card.b::before {
+    background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80');
+  }
+
+  .hc-tag {
+    position: relative; z-index: 1;
+    font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+    opacity: .7; margin-bottom: 6px;
+  }
+
+  .hc-title {
+    position: relative; z-index: 1;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 10.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: currentColor; opacity: .3;
+    max-width: 60px;
+  }
+
+  /* ── WHATS ON ── */
+  .whats-on {
+    padding: 96px 48px;
+  }
+
+  .section-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 48px;
+  }
+
+  .section-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 46px);
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .see-all {
+    font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent); text-decoration: none; font-weight: 500;
+    border-bottom: 1px solid var(--accent); padding-bottom: 2px;
+    white-space: nowrap; margin-bottom: 6px;
+  }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .event-card {
+    background: var(--warm);
+    display: flex; flex-direction: column;
+    text-decoration: none; color: var(--black);
+    transition: background .2s;
+    overflow: hidden;
+  }
+
+  .event-card:hover { background: var(--black); color: var(--white); }
+
+  .event-img {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+
+  .event-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block;
+    transition: transform .5s ease;
+  }
+
+  .event-card:hover .event-img img { transform: scale(1.05); }
+
+  .event-body {
+    padding: 24px 28px 32px;
+    flex: 1; display: flex; flex-direction: column;
+  }
+
+  .event-date {
+    font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 10px; font-weight: 500;
+  }
+
+  .event-card:hover .event-date { color: var(--gold); }
+
+  .event-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px; font-weight: 700; line-height: 1.25;
+    margin-bottom: 10px;
+  }
+
+  .event-desc {
+    font-size: 13.5px; line-height: 1.65; opacity: .65; flex: 1;
+  }
+
+  .event-type {
+    display: inline-block; margin-top: 18px;
+    font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+    border: 1px solid currentColor; padding: 4px 10px; opacity: .5;
+    align-self: flex-start;
+  }
+
+  /* ── VENUE HIRE BANNER ── */
+  .venue-banner {
+    margin: 0 48px 96px;
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 460px;
+    overflow: hidden;
+  }
+
+  .venue-content {
+    padding: 64px 56px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .venue-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3.5vw, 48px);
+    font-weight: 900; color: var(--white); line-height: 1.1;
+    margin-bottom: 22px;
+  }
+
+  .venue-p {
+    font-size: 14.5px; line-height: 1.75; color: rgba(245,243,239,.6);
+    margin-bottom: 36px; max-width: 380px;
+  }
+
+  .venue-img-wrap {
+    position: relative; overflow: hidden;
+  }
+
+  .venue-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    opacity: .7;
+  }
+
+  /* ── SPACES STRIP ── */
+  .spaces {
+    padding: 0 48px 96px;
+  }
+
+  .spaces-scroll {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 36px;
+  }
+
+  .space-item {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4;
+    text-decoration: none; color: var(--white);
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+
+  .space-item::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transition: transform .6s ease;
+  }
+
+  .space-item:hover::before { transform: scale(1.06); }
+
+  .space-item::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.75) 0%, transparent 55%);
+  }
+
+  .space-1::before { background-image: url('https://images.unsplash.com/photo-1531058020387-3be344556be6?w=600&q=80'); }
+  .space-2::before { background-image: url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&q=80'); }
+  .space-3::before { background-image: url('https://images.unsplash.com/photo-1462826303086-329426d1aef5?w=600&q=80'); }
+  .space-4::before { background-image: url('https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80'); }
+
+  .space-label {
+    position: relative; z-index: 1;
+    padding: 24px 22px;
+  }
+
+  .space-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .space-cap {
+    font-size: 11.5px; opacity: .65; letter-spacing: .05em;
+  }
+
+  /* ── STATS ── */
+  .stats {
+    background: var(--black);
+    padding: 80px 48px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+  }
+
+  .stat-block {
+    padding: 40px 36px;
+    border-right: 1px solid rgba(255,255,255,.08);
+  }
+
+  .stat-block:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px; font-weight: 900; color: var(--white);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-num span { color: var(--accent); }
+
+  .stat-label {
+    font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+    color: rgba(245,243,239,.45);
+  }
+
+  /* ── WORKSPACE ── */
+  .workspace {
+    padding: 96px 48px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+
+  .ws-img {
+    aspect-ratio: 4/3; overflow: hidden;
+    position: relative;
+  }
+
+  .ws-img img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+
+  .ws-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--accent);
+    color: #fff; padding: 24px 28px;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700; text-align: center;
+    line-height: 1.3;
+  }
+
+  .ws-content .section-label { margin-bottom: 18px; }
+
+  .ws-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 42px); font-weight: 900; line-height: 1.1;
+    margin-bottom: 22px;
+  }
+
+  .ws-p {
+    font-size: 14.5px; line-height: 1.8; color: var(--mid);
+    margin-bottom: 36px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0a0a0a;
+    padding: 72px 48px 40px;
+    color: rgba(245,243,239,.5);
+  }
+
+  .footer-top {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 64px;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .footer-tagline {
+    font-size: 13.5px; line-height: 1.7; max-width: 240px;
+    margin-bottom: 28px;
+  }
+
+  .footer-col h4 {
+    font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 18px; font-weight: 500;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+
+  .footer-col a {
+    color: rgba(245,243,239,.5); text-decoration: none;
+    font-size: 13.5px; transition: color .2s;
+  }
+
+  .footer-col a:hover { color: var(--white); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.07);
+    padding-top: 28px;
+    display: flex; justify-content: space-between;
+    font-size: 12px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp .6s .1s both; }
+  .hero-h1      { animation: fadeUp .6s .25s both; }
+  .hero-sub     { animation: fadeUp .6s .4s both; }
+  .hero-btns    { animation: fadeUp .6s .55s both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">The Building Centre</a>
+  <ul class="nav-links">
+    <li><a href="#">Venue Hire</a></li>
+    <li><a href="#">What's On</a></li>
+    <li><a href="#" class="ext">Product Finder ↗</a></li>
+    <li><a href="#">Workspaces</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Enquire Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">London's Built Environment Hub</div>
+    <h1 class="hero-h1">Where Architecture<br>Meets Experience</h1>
+    <p class="hero-sub">A landmark venue, gallery and workspace at the heart of London's architectural community — open to everyone.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">Hire Our Venue</a>
+      <a href="#" class="btn-outline">Explore What's On</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <a href="#" class="hero-card a">
+      <div class="hc-tag">Now Open</div>
+      <div class="hc-title">Material Futures:<br>The New Vernacular</div>
+    </a>
+    <a href="#" class="hero-card b">
+      <div class="hc-tag">Workspace</div>
+      <div class="hc-title">CoWork Construct —<br>Flexible Desks Available</div>
+    </a>
+  </div>
+</section>
+
+<!-- WHAT'S ON -->
+<section class="whats-on">
+  <div class="section-head">
+    <div>
+      <div class="section-label">Exhibitions &amp; Events</div>
+      <h2 class="section-h2">What's On</h2>
+    </div>
+    <a href="#" class="see-all">View Full Programme →</a>
+  </div>
+  <div class="events-grid">
+    <a href="#" class="event-card">
+      <div class="event-img">
+        <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&q=80" alt="Exhibition">
+      </div>
+      <div class="event-body">
+        <div class="event-date">12 Apr – 30 Jun 2026</div>
+        <div class="event-title">Material Futures: The New Vernacular</div>
+        <div class="event-desc">An exploration of sustainable materials redefining contemporary architecture and interior design.</div>
+        <div class="event-type">Exhibition</div>
+      </div>
+    </a>
+    <a href="#" class="event-card">
+      <div class="event-img">
+        <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&q=80" alt="Talk">
+      </div>
+      <div class="event-body">
+        <div class="event-date">Thu 3 April, 6:30pm</div>
+        <div class="event-title">Evening Talk: Retrofit & the Climate Emergency</div>
+        <div class="event-desc">Leading practitioners discuss the challenges and opportunities of retrofitting Britain's housing stock.</div>
+        <div class="event-type">Talk</div>
+      </div>
+    </a>
+    <a href="#" class="event-card">
+      <div class="event-img">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Workshop">
+      </div>
+      <div class="event-body">
+        <div class="event-date">Sat 5 April, 10am</div>
+        <div class="event-title">Specification Workshop: Façade Systems</div>
+        <div class="event-desc">A hands-on morning with leading manufacturers — earn CPD points and explore the latest cladding innovations.</div>
+        <div class="event-type">Workshop / CPD</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- VENUE HIRE BANNER -->
+<div class="venue-banner">
+  <div class="venue-content">
+    <div class="section-label" style="color:var(--gold)">Venue Hire</div>
+    <h2 class="venue-h2">An Extraordinary Setting for Extraordinary Events</h2>
+    <p class="venue-p">From intimate boardroom dinners to immersive 500-person conferences — our spaces combine architectural drama with cutting-edge AV technology.</p>
+    <a href="#" class="btn-primary" style="align-self:flex-start">Explore Our Spaces</a>
+  </div>
+  <div class="venue-img-wrap">
+    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&q=80" alt="Venue">
+  </div>
+</div>
+
+<!-- SPACES GRID -->
+<section class="spaces">
+  <div class="section-label">Our Venues</div>
+  <div class="section-head">
+    <h2 class="section-h2">Spaces to Suit Every Occasion</h2>
+    <a href="#" class="see-all">See All Spaces →</a>
+  </div>
+  <div class="spaces-scroll">
+    <a href="#" class="space-item space-1">
+      <div class="space-label">
+        <div class="space-name">Main Gallery</div>
+        <div class="space-cap">Up to 400 guests</div>
+      </div>
+    </a>
+    <a href="#" class="space-item space-2">
+      <div class="space-label">
+        <div class="space-name">Seminar Suites</div>
+        <div class="space-cap">Up to 80 guests</div>
+      </div>
+    </a>
+    <a href="#" class="space-item space-3">
+      <div class="space-label">
+        <div class="space-name">Boardroom</div>
+        <div class="space-cap">Up to 20 guests</div>
+      </div>
+    </a>
+    <a href="#" class="space-item space-4">
+      <div class="space-label">
+        <div class="space-name">Salisbury Room</div>
+        <div class="space-cap">Up to 60 guests</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-block">
+    <div class="stat-num">25<span>k+</span></div>
+    <div class="stat-label">Annual visitors</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-num">500<span>+</span></div>
+    <div class="stat-label">Events per year</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-num">6</div>
+    <div class="stat-label">Flexible venues</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-num">40<span>+</span></div>
+    <div class="stat-label">Years at the heart of the industry</div>
+  </div>
+</div>
+
+<!-- WORKSPACE -->
+<section class="workspace">
+  <div class="ws-img">
+    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80" alt="Workspace">
+    <div class="ws-badge">CoWork<br>Construct</div>
+  </div>
+  <div class="ws-content">
+    <div class="section-label">Workspaces</div>
+    <h2 class="ws-h2">Work Alongside the Industry's Best Minds</h2>
+    <p class="ws-p">CoWork Construct offers flexible desks, private offices and communal spaces designed specifically for built-environment professionals. Be part of a community that's shaping the future of architecture and design.</p>
+    <a href="#" class="btn-primary" style="align-self:flex-start">Find Out More</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">The Building Centre</div>
+      <div class="footer-tagline">26 Store Street, London WC1E 7BT — a hub for the built environment, open to all.</div>
+      <a href="#" class="btn-primary" style="font-size:11.5px;padding:11px 22px">Plan Your Visit</a>
+    </div>
+    <div class="footer-col">
+      <h4>Venue Hire</h4>
+      <ul>
+        <li><a href="#">Corporate Events</a></li>
+        <li><a href="#">Our Spaces</a></li>
+        <li><a href="#">Immersive Technology</a></li>
+        <li><a href="#">Catering</a></li>
+        <li><a href="#">Enquire Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>What's On</h4>
+      <ul>
+        <li><a href="#">Exhibitions</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">Product Finder ↗</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li><a href="#">What We Do</a></li>
+        <li><a href="#">Our History</a></li>
+        <li><a href="#">People</a></li>
+        <li><a href="#">Workspaces</a></li>
+        <li><a href="#">Sign Up</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 The Building Centre. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Use</span>
+  </div>
+</footer>
+
+</body>
+</html>
